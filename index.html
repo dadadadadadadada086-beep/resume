@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Резюме — Васильева Виктория</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --yellow: #f6c631;
+            --black: #181818;
+            --white: #ffffff;
+            --text-gray: #666666;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: #e0e0e0;
+            font-family: 'Roboto', Arial, sans-serif;
+            color: var(--black);
+            padding: 15px 15px 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Панель управления (скрывается при печати) */
+        .toolbar {
+            width: 100%;
+            max-width: 794px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            background: #fff;
+            padding: 10px 14px;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            font-size: 13px;
+        }
+
+        .toolbar-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background-color: var(--black);
+            color: var(--yellow);
+            border: none;
+            padding: 8px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn:hover { background-color: #333; }
+        .btn.secondary {
+            background-color: var(--yellow);
+            color: var(--black);
+        }
+
+        .slider-label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #333;
+            font-size: 12px;
+        }
+
+        input[type="range"] {
+            width: 90px;
+            accent-color: #181818;
+            cursor: pointer;
+        }
+
+        #fileInput { display: none; }
+
+        /* Лист резюме */
+        .resume {
+            width: 100%;
+            max-width: 794px;
+            min-height: 1123px;
+            background: var(--white);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            display: grid;
+            grid-template-columns: 41% 59%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* ЛЕВАЯ КОЛОНКА */
+        .left-col {
+            display: flex;
+            flex-direction: column;
+            background-color: var(--yellow);
+        }
+
+        .top-yellow-strip {
+            height: 14px;
+            background-color: var(--yellow);
+        }
+
+        .left-header {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 26px 22px 20px;
+            min-height: 95px;
+            display: flex;
+            align-items: flex-end;
+        }
+
+        .left-header .role {
+            font-family: 'Oswald', sans-serif;
+            font-size: 13px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: #d8d8d8;
+            line-height: 1.35;
+        }
+
+        .photo-container {
+            width: 100%;
+            height: 325px;
+            background-color: #222;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .photo-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 25%;
+            transform: scale(1.15);
+            display: block;
+            transition: filter 0.2s, transform 0.15s;
+        }
+
+        .photo-container.bw img {
+            filter: grayscale(100%) contrast(1.05);
+        }
+
+        .photo-placeholder {
+            color: #ccc;
+            font-size: 13px;
+            text-align: center;
+            padding: 20px;
+            line-height: 1.5;
+            display: none;
+        }
+
+        .about-bar {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 14px 22px;
+            font-family: 'Oswald', sans-serif;
+            font-size: 16px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .left-yellow-body {
+            background-color: var(--yellow);
+            padding: 24px 22px 28px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .motivation-box {
+            font-size: 12.5px;
+            line-height: 1.5;
+            color: #1f1f1f;
+        }
+
+        .motivation-box strong {
+            display: block;
+            font-family: 'Oswald', sans-serif;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            color: var(--black);
+        }
+
+        .block-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 15px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--black);
+            margin-bottom: 14px;
+        }
+
+        .skill-item { margin-bottom: 13px; }
+
+        .skill-name {
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            color: #222;
+        }
+
+        .skill-bar {
+            width: 100%;
+            height: 7px;
+            background-color: rgba(255, 255, 255, 0.55);
+        }
+
+        .skill-bar .fill-black { height: 100%; background-color: var(--black); }
+        .skill-bar .fill-white { height: 100%; background-color: var(--white); }
+
+        .skill-level-note {
+            font-size: 10px;
+            color: #333;
+            margin-top: 3px;
+        }
+
+        .lang-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .lang-name {
+            font-size: 11.5px;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            width: 90px;
+        }
+
+        .dots {
+            display: flex;
+            gap: 6px;
+            flex: 1;
+            justify-content: flex-end;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.55);
+        }
+
+        .dot.active { background-color: var(--black); }
+
+        .extra-list {
+            list-style: none;
+            font-size: 12px;
+            line-height: 1.55;
+            color: #222;
+        }
+
+        .extra-list li {
+            position: relative;
+            padding-left: 14px;
+            margin-bottom: 6px;
+        }
+
+        .extra-list li::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+            color: var(--black);
+        }
+
+        /* ПРАВАЯ КОЛОНКА */
+        .right-col {
+            display: flex;
+            flex-direction: column;
+            background-color: var(--white);
+        }
+
+        .right-top-black {
+            background-color: var(--black);
+            height: 165px;
+            position: relative;
+            padding: 26px 30px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            overflow: hidden;
+        }
+
+        .yellow-frame {
+            position: absolute;
+            left: 35px;
+            top: 22px;
+            width: 215px;
+            height: 122px;
+            border: 1.5px solid var(--yellow);
+            pointer-events: none;
+        }
+
+        .full-name {
+            font-family: 'Oswald', sans-serif;
+            font-size: 39px;
+            line-height: 1.08;
+            font-weight: 600;
+            color: var(--white);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 2;
+            max-width: 220px;
+        }
+
+        .right-white-body {
+            padding: 32px 30px 26px 34px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .resume-section h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 17px;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: var(--black);
+            margin-bottom: 14px;
+            font-weight: 700;
+        }
+
+        .timeline-item {
+            margin-bottom: 18px;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .timeline-item:last-child { margin-bottom: 0; }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 3px;
+            bottom: 3px;
+            width: 2px;
+            background-color: #e2e2e2;
+        }
+
+        .item-date {
+            font-size: 11px;
+            color: var(--text-gray);
+            font-weight: 500;
+            margin-bottom: 3px;
+        }
+
+        .item-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 14.5px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--black);
+            margin-bottom: 5px;
+        }
+
+        .item-sub {
+            font-size: 12px;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .item-desc {
+            font-size: 12px;
+            line-height: 1.55;
+            color: var(--text-gray);
+        }
+
+        .project-formula {
+            background-color: #fafafa;
+            border-left: 3px solid var(--yellow);
+            padding: 10px 12px;
+            font-size: 12px;
+            line-height: 1.5;
+            color: #444;
+            margin-top: 8px;
+        }
+
+        .right-bottom-black {
+            background-color: var(--black);
+            color: var(--white);
+            padding: 26px 30px 30px 34px;
+            margin-top: auto;
+        }
+
+        .right-bottom-black h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 17px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--white);
+            margin-bottom: 14px;
+            font-weight: 600;
+        }
+
+        .contact-list { list-style: none; margin-bottom: 20px; }
+
+        .contact-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12.5px;
+            color: #dcdcdc;
+            margin-bottom: 9px;
+        }
+
+        .contact-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--yellow);
+            flex-shrink: 0;
+        }
+
+        .bottom-circles {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .bottom-circles span {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: var(--yellow);
+        }
+
+        @media print {
+            body { background: none; padding: 0; }
+            .toolbar { display: none !important; }
+            .resume { box-shadow: none; max-width: 100%; min-height: 100vh; }
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Панель управления фото (не попадает в PDF) -->
+    <div class="toolbar">
+        <div class="toolbar-group">
+            <label for="fileInput" class="btn">📷 Выбрать фото</label>
+            <input type="file" id="fileInput" accept="image/*">
+            <button class="btn secondary" id="toggleBwBtn" type="button">◐ Ч/Б / Цвет</button>
+        </div>
+        <div class="toolbar-group">
+            <label class="slider-label">
+                Масштаб:
+                <input type="range" id="zoomRange" min="1" max="2.5" step="0.05" value="1.25">
+            </label>
+            <label class="slider-label">
+                Сдвиг ↓↑:
+                <input type="range" id="posYRange" min="0" max="100" step="1" value="22">
+            </label>
+        </div>
+    </div>
+
+    <div class="resume">
+        <!-- ЛЕВАЯ КОЛОНКА -->
+        <div class="left-col">
+            <div class="top-yellow-strip"></div>
+
+            <div class="left-header">
+                <div class="role">
+                    Стажер / младший специалист<br>
+                    Специальность 09.02.12
+                </div>
+            </div>
+
+            <div class="photo-container bw" id="photoBox">
+                <img src="photo.jpg" alt="Васильева Виктория" id="resumePhoto"
+                     onerror="this.style.display='none'; document.getElementById('photoFallback').style.display='block';">
+                <div class="photo-placeholder" id="photoFallback">
+                    Фото не найдено.<br>
+                    Нажмите кнопку <strong>«📷 Выбрать фото»</strong> сверху<br>
+                    или положите файл <strong>photo.jpg</strong> рядом с этим HTML.
+                </div>
+            </div>
+
+            <div class="about-bar">Обо мне</div>
+
+            <div class="left-yellow-body">
+                <div class="motivation-box">
+                    <strong>Цель и мотивация</strong>
+                    Студент 1 курса, ищу стажировку, готов начать с простых задач и учиться у наставника. Готовность: к стажировке / частичной занятости / полному дню.
+                </div>
+
+                <div>
+                    <div class="block-title">Навыки</div>
+
+                    <div class="skill-item">
+                        <div class="skill-name">Excel</div>
+                        <div class="skill-bar"><div class="fill-black" style="width: 72%;"></div></div>
+                        <div class="skill-level-note">Уверенный пользователь (таблицы, формулы)</div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-name">Python</div>
+                        <div class="skill-bar"><div class="fill-black" style="width: 60%;"></div></div>
+                        <div class="skill-level-note">Базовый уровень (учебные задачи)</div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-name">Figma</div>
+                        <div class="skill-bar"><div class="fill-black" style="width: 65%;"></div></div>
+                        <div class="skill-level-note">Базовый уровень (макеты, прототипы)</div>
+                    </div>
+
+                    <div class="skill-item">
+                        <div class="skill-name">Windows Server</div>
+                        <div class="skill-bar"><div class="fill-white" style="width: 50%;"></div></div>
+                        <div class="skill-level-note">Начальный уровень (лабораторные работы)</div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="block-title">Языки</div>
+
+                    <div class="lang-row">
+                        <span class="lang-name">Русский</span>
+                        <div class="dots">
+                            <span class="dot active"></span>
+                            <span class="dot active"></span>
+                            <span class="dot active"></span>
+                            <span class="dot active"></span>
+                            <span class="dot active"></span>
+                        </div>
+                    </div>
+
+                    <div class="lang-row">
+                        <span class="lang-name">Английский</span>
+                        <div class="dots">
+                            <span class="dot active"></span>
+                            <span class="dot active"></span>
+                            <span class="dot active"></span>
+                            <span class="dot"></span>
+                            <span class="dot"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="block-title">Дополнительно</div>
+                    <ul class="extra-list">
+                        <li>Интересы: читаю книги, связанные со специальностью.</li>
+                        <li>Курсы и сертификаты (по мере прохождения).</li>
+                        <li>Олимпиады, хакатоны, достижения и награды.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- ПРАВАЯ КОЛОНКА -->
+        <div class="right-col">
+            <div class="right-top-black">
+                <div class="yellow-frame"></div>
+                <div class="full-name">
+                    Васильева<br>Виктория
+                </div>
+            </div>
+
+            <div class="right-white-body">
+                <div class="resume-section">
+                    <h2>Образование</h2>
+                    <div class="timeline-item">
+                        <div class="item-date">1 курс • 2029 год выпуска</div>
+                        <div class="item-title">Специальность 09.02.12</div>
+                        <div class="item-sub">Люберецкий техникум имени Героя Советского Союза лётчика-космонавта Ю.А. Гагарина</div>
+                        <div class="item-desc">
+                            Ключевые дисциплины (3–4): профильные предметы по специальности 09.02.12, информационные технологии и лабораторный практикум.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resume-section">
+                    <h2>Проекты и практика</h2>
+                    <div class="timeline-item">
+                        <div class="item-date">Учебные проекты и лабораторные работы</div>
+                        <div class="item-title">Практические работы по специальности</div>
+                        <div class="item-desc">
+                            1–3 учебных проекта с описанием личного вклада, используемых инструментов и достигнутого результата.
+                        </div>
+                        <div class="project-formula">
+                            <strong>Формула проекта:</strong> задача → мой вклад → инструменты → результат → подтверждение.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resume-section">
+                    <h2>Формат работы</h2>
+                    <div class="timeline-item">
+                        <div class="item-date">Целевая позиция</div>
+                        <div class="item-title">Стажер / младший специалист</div>
+                        <div class="item-desc">
+                            Готовность к стажировке, частичной занятости или полному дню. Быстрое включение в простые задачи под руководством наставника.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-bottom-black">
+                <h2>Контакты</h2>
+                <ul class="contact-list">
+                    <li><span class="contact-dot"></span> г. Люберцы</li>
+                    <li><span class="contact-dot"></span> giliki3fui@gmail.com</li>
+                    <li><span class="contact-dot"></span> Готовность: стажировка / частичная / полная занятость</li>
+                </ul>
+                <div class="bottom-circles">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const fileInput = document.getElementById('fileInput');
+        const resumePhoto = document.getElementById('resumePhoto');
+        const photoFallback = document.getElementById('photoFallback');
+        const photoBox = document.getElementById('photoBox');
+        const toggleBwBtn = document.getElementById('toggleBwBtn');
+        const zoomRange = document.getElementById('zoomRange');
+        const posYRange = document.getElementById('posYRange');
+
+        // Автопоиск photo.jpg / photo.jpeg / photo.png / photo.webp
+        const candidates = ['photo.jpg', 'photo.jpeg', 'photo.png', 'photo.webp'];
+        let idx = 0;
+
+        function tryNextCandidate() {
+            idx++;
+            if (idx < candidates.length) {
+                resumePhoto.src = candidates[idx];
+            }
+        }
+
+        resumePhoto.onerror = function () {
+            tryNextCandidate();
+            if (idx >= candidates.length) {
+                resumePhoto.style.display = 'none';
+                photoFallback.style.display = 'block';
+            }
+        };
+
+        resumePhoto.onload = function () {
+            resumePhoto.style.display = 'block';
+            photoFallback.style.display = 'none';
+        };
+
+        // Обновление масштаба и положения фото
+        function updatePhotoTransform() {
+            const scale = zoomRange.value;
+            const posY = posYRange.value;
+            resumePhoto.style.transform = `scale(${scale})`;
+            resumePhoto.style.objectPosition = `50% ${posY}%`;
+        }
+
+        zoomRange.addEventListener('input', updatePhotoTransform);
+        posYRange.addEventListener('input', updatePhotoTransform);
+
+        // Загрузка фото с компьютера + сохранение в localStorage
+        fileInput.addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+                resumePhoto.src = ev.target.result;
+                resumePhoto.style.display = 'block';
+                photoFallback.style.display = 'none';
+                try {
+                    localStorage.setItem('resume_photo_data', ev.target.result);
+                } catch (err) {}
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // Если фото уже загружали ранее в этом браузере — подставить его
+        try {
+            const saved = localStorage.getItem('resume_photo_data');
+            if (saved) {
+                resumePhoto.src = saved;
+            }
+        } catch (err) {}
+
+        // Переключение Ч/Б
+        toggleBwBtn.addEventListener('click', function () {
+            photoBox.classList.toggle('bw');
+        });
+
+        updatePhotoTransform();
+    </script>
+</body>
+</html>
